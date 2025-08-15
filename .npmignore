@@ -1,0 +1,14 @@
+# Project files
+docs/
+.git/
+.gitignore
+*.tgz
+node_modules/
+.npmignore
+package-lock.json
+screenshots/
+src/
+tests/
+tsconfig.json
+tsconfig.cjs.json
+tsconfig.esm.json

@@ -1,0 +1,102 @@
+{
+  "name": "logger-global",
+  "version": "1.0.0",
+  "description": "Global Lightweight logger for Node, browser, and modern JavaScript/TypeScript frameworks (Vue, React, Angular, etc) featuring emojis, theme detection, timestamps, caller tracing, and automatic mute mode in production",
+  "author": {
+    "name": "VoroDeveloper",
+    "email": "contact@vorodeveloper.com",
+    "url": "https://github.com/vorodeveloper"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": true,  
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "npm run clean && tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "logger-global",
+    "logger",
+    "global",
+    "logging",
+    "log",
+    "universal",
+    "javascript",
+    "typescript",
+    "vue",
+    "react",
+    "angular",
+    "node",
+    "browser",
+    "console",
+    "debug",
+    "colorful",
+    "emoji",
+    "timestamps",
+    "professional",
+    "configurable",
+    "cross-platform",    
+    "esm",
+    "zero-dependencies",
+    "one-import",
+    "side-effect",
+    "production-ready",
+    "theme-detection"       
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vorodeveloper/logger-global.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vorodeveloper/logger-global/issues"
+  },
+  "homepage": "https://github.com/vorodeveloper/logger-global#readme",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/vorodeveloper"
+    },
+    {
+      "type": "buymeacoffee", 
+      "url": "https://www.buymeacoffee.com/vorodeveloper"
+    },
+    {
+      "type": "paypal", 
+      "url": "https://www.paypal.com/paypalme/vorodeveloper"
+    }
+  ],
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "browserslist": [
+    "defaults",
+    "not IE 11"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

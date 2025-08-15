@@ -1,0 +1,47 @@
+<div class="app-container">
+  <header>
+    <h1>Testing logger-global in Angular</h1>
+    <button (click)="testLogger()" class="btn-primary">Test All Logs</button>
+    <p>Current Level: <strong>{{ currentLevel() }}</strong></p>
+  </header>
+  
+  <section class="controls">
+    <div class="button-group">
+      <h3>Production Control:</h3>
+      <button (click)="allowInProduction(true)" class="btn-success">
+        Allow In Production TRUE
+      </button>
+      <button (click)="allowInProduction(false)" class="btn-danger">
+        Allow In Production FALSE
+      </button>
+    </div>
+    
+    <div class="button-group">
+      <h3>Log Level Control:</h3>
+      <button (click)="setLevel('debug')" class="btn-debug">Set Level Debug</button>
+      <button (click)="setLevel('info')" class="btn-info">Set Level Info</button>
+      <button (click)="setLevel('warn')" class="btn-warn">Set Level Warn</button>
+      <button (click)="setLevel('error')" class="btn-error">Set Level Error</button>
+      <button (click)="setLevel('mute')" class="btn-mute">Set Level Mute</button>
+    </div>
+  </section>
+  
+  <footer>
+    <p>Check browser console (F12) to see logs!</p>
+  </footer>
+</div>
+
+<style>
+  .app-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* ... más estilos CSS ... */
+</style>

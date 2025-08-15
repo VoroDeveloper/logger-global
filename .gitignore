@@ -1,0 +1,5 @@
+# Project files
+dist/
+docs/
+*.tgz
+node_modules/
