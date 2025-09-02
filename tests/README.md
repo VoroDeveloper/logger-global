@@ -134,10 +134,10 @@ cd tests
 
 
 ### 🛠️ Configuration Testing
-- [✅] `logger.setLevel('debug')` - Shows all messages
-- [✅] `logger.setLevel('info')` - Hides debug messages
+- [✅] `logger.setLevel('debug')` - Shows all messages (debug + info + warn + error)
+- [✅] `logger.setLevel('info')` - Shows info + warn + error messages
 - [✅] `logger.setLevel('warn')` - Shows warn + error only
-- [✅] `logger.setLevel('error')` - Shows error only
+- [✅] `logger.setLevel('error')` - Shows error messages
 - [✅] `logger.setLevel('mute')` - Hides all messages
 - [✅] `logger.allowInProduction(true)` - Enables prod logging
 - [✅] `logger.getLevel()` - Returns current level

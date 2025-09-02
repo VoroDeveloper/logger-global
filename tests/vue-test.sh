@@ -14,32 +14,28 @@ npm pack
 # Test Vue
 echo "Testing Vue..."
 cd ./tests/vue-test
-npm uninstall logger-global 2>/dev/null
-npm install ../../logger-global-1.0.0.tgz
+npm uninstall logger-global 2>/dev/null || true
+npm install ../../logger-global-1.1.0.tgz
 
 echo ""
 echo "=== Starting Vue Development Server ==="
-echo "  Opening browser at http://localhost:5174"
+echo "  Opening browser at http://localhost:nnnn"
 echo "  Manual testing instructions:"
 echo "    1. Check browser console for log output"
-echo "    2. Test all Vue component interactions"
-echo "    3. Verify theme detection works"
+echo "    2. Test all buttons (Test All Logs, Change Level, etc.)"
+echo "    3. Verify theme detection (light/dark mode)"
 echo "    4. Check environment detection"
 echo ""
 
 # Development test mode
 echo "Starting in DEVELOPMENT mode..."
 echo "Expected: All logs should be visible with colors"
-npm run dev &
+npm run dev -- --open &
 DEV_PID=$!
 
 echo "Vue development server started (PID: $DEV_PID)"
 echo "********************************************************************"
-echo "********************************************************************"
-echo "********************************************************************"
 echo "*** Test in browser console, then press ENTER to test production ***"
-echo "********************************************************************"
-echo "********************************************************************"
 echo "********************************************************************"
 read -p "Press ENTER when development testing is complete for production testing: "
 
@@ -54,7 +50,7 @@ npm run build
 
 echo "Starting Vue production preview..."
 echo "Expected: Logs should be auto-muted unless explicitly enabled"
-npm run preview &
+npm run preview -- --open &
 PREVIEW_PID=$!
 
 echo "Vue production server started (PID: $PREVIEW_PID)"

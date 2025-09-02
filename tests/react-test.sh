@@ -13,13 +13,13 @@ npm pack
 
 # Test React
 echo "Testing React..."
-cd tests/react-test
-npm uninstall logger-global 2>/dev/null
-npm install ../../logger-global-1.0.0.tgz
+cd ./tests/react-test
+npm uninstall logger-global 2>/dev/null || true
+npm install ../../logger-global-1.1.0.tgz
 
 echo ""
 echo "=== Starting React Development Server ==="
-echo "  Opening browser at http://localhost:5173"
+echo "  Opening browser at http://localhost:nnnn"
 echo "  Manual testing instructions:"
 echo "    1. Check browser console for log output"
 echo "    2. Test all buttons (Test All Logs, Change Level, etc.)"
@@ -30,16 +30,12 @@ echo ""
 # Development test mode
 echo "Starting in DEVELOPMENT mode..."
 echo "Expected: All logs should be visible with colors"
-npm run dev &
+npm run dev -- --open &
 DEV_PID=$!
 
 echo "React development server started (PID: $DEV_PID)"
 echo "********************************************************************"
-echo "********************************************************************"
-echo "********************************************************************"
 echo "*** Test in browser console, then press ENTER to test production ***"
-echo "********************************************************************"
-echo "********************************************************************"
 echo "********************************************************************"
 read -p "Press ENTER when development testing is complete for production testing: "
 
@@ -51,8 +47,9 @@ sleep 2
 echo ""
 echo "Building for React PRODUCTION..."
 npm run build
+npm run preview -- --open
 
-echo "Starting production preview..."
+echo "Starting React production preview..."
 echo "Expected: Logs should be auto-muted unless explicitly enabled"
 npm run preview &
 PREVIEW_PID=$!

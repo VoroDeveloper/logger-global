@@ -1,6 +1,6 @@
 {
   "name": "logger-global",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Global Lightweight logger for Node, browser, and modern JavaScript/TypeScript frameworks (Vue, React, Angular, etc) featuring emojis, theme detection, timestamps, caller tracing, and automatic mute mode in production",
   "author": {
     "name": "VoroDeveloper",
@@ -20,15 +20,13 @@
   ],
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": {
-        "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       },
       "require": {
-        "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
-      },
-      "types": "./dist/index.d.ts"
+      }
     }
   },
   "scripts": {
@@ -45,7 +43,9 @@
     "log",
     "universal",
     "javascript",
+    "js",
     "typescript",
+    "ts",
     "vue",
     "react",
     "angular",
@@ -82,21 +82,20 @@
     {
       "type": "buymeacoffee", 
       "url": "https://www.buymeacoffee.com/vorodeveloper"
-    },
-    {
-      "type": "paypal", 
-      "url": "https://www.paypal.com/paypalme/vorodeveloper"
     }
   ],
   "engines": {
-    "node": ">=16.0.0"
+    "node": ">=14.0.0"
   },
   "browserslist": [
-    "defaults",
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "last 2 Safari versions",
+    "last 2 Edge versions",
     "not IE 11"
   ],
   "devDependencies": {
     "@types/node": "^20.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^4.5.0"
   }
 }

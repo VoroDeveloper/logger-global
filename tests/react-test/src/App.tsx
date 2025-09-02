@@ -1,22 +1,32 @@
 import { useState, useEffect } from 'react'
 import './App.css'
-//import { showCurrentLevel } from './utils.tsx'
+import { extendedFunctionalityTest } from './extended-functionality-test.js';
+import { showCurrentLevel } from './utils.tsx'
+// Logger is initialized globally, no need to import. You can use it directly.
 
 function App() {
   const [currentLevel, setCurrentLevel] = useState('')
 
   useEffect(() => {
-    // Test: Logger should work without imports
-    logger.info('React component mounted - no import needed! - App.tsx (line 10)')
+    logger.info('React component mounted - no import needed!')
     setCurrentLevel(logger.getCurrentLevel())
   }, [])
 
   const testLogger = () => {
     console.log('=== Available logs for current log level ===')
-    logger.debug('Debug from React component - App.tsx (line 16)')
-    logger.info('Info from React component - App.tsx (line 17)')
-    logger.warn('Warning from React component - App.tsx (line 18)')
-    logger.error('Error from React component - App.tsx (line 19)')
+    logger.debug('Debug message from React component')
+    logger.info('Info message from React component')
+    logger.warn('Warning message from React component')
+    logger.error('Error message from React component')
+  }
+
+  const testUtils = () => {
+    console.log('=== Testing logs from utils.ts ===');
+    showCurrentLevel();
+  }
+
+  const testExtendedFunctionality = () => {
+    extendedFunctionalityTest();
   }
 
   const allowInProduction = (allow : boolean) => {
@@ -30,7 +40,6 @@ function App() {
     console.log("Calling logger.setCurrentLevel('debug')")
     logger.setCurrentLevel('debug')
     setCurrentLevel(logger.getCurrentLevel())
-    //showCurrentLevel();
   }
 
   const setLevelInfo = () => {
@@ -38,7 +47,6 @@ function App() {
     console.log("Calling logger.setCurrentLevel('info')")
     logger.setCurrentLevel('info')
     setCurrentLevel(logger.getCurrentLevel())
-    //showCurrentLevel();
   }
 
   const setLevelWarn = () => {
@@ -46,7 +54,6 @@ function App() {
     console.log("Calling logger.setCurrentLevel('warn')")
     logger.setCurrentLevel('warn')
     setCurrentLevel(logger.getCurrentLevel())
-    //showCurrentLevel();
   }
 
   const setLevelError = () => {
@@ -54,7 +61,6 @@ function App() {
     console.log("Calling logger.setCurrentLevel('error')")
     logger.setCurrentLevel('error')
     setCurrentLevel(logger.getCurrentLevel())
-    //showCurrentLevel();
   }
 
   const setLevelMute = () => {
@@ -62,20 +68,23 @@ function App() {
     console.log("Calling logger.setCurrentLevel('mute')")
     logger.setCurrentLevel('mute')
     setCurrentLevel(logger.getCurrentLevel())
-    //showCurrentLevel();
   }
 
   return (
     <div className="App">
-      <header className="App-header">
-        <h1>Testing logger-global in React</h1>
-        <button onClick={testLogger}>Test All Logs</button>        
-        <p>Current Log Level: <strong>{currentLevel}</strong></p>
+      <header>
+        <h1>Testing logger-global v1.1.0 in React</h1>
+      </header>
+      <main>
+        <button onClick={testLogger}>Test All Logs</button>
         <br />
+        <button onClick={testUtils} className="btn-primary">Test Utils Logs</button>
+        <br />
+        <button onClick={testExtendedFunctionality}>Test Extended Functionality</button> (Require Level debug or info)
+        <p>Current Log Level: <strong>{currentLevel}</strong></p>
         <h3>Production Control:</h3>
         <button onClick={() => allowInProduction(true)}>Allow In Production TRUE</button>
         <button onClick={() => allowInProduction(false)}>Allow In Production FALSE</button>
-        <br />
         <h3>Log Level Control:</h3>
         <div style={{ display: 'flex', gap: '10px', margin: '20px' }}>
           <button onClick={setLevelDebug}>Set Level Debug</button>
@@ -84,9 +93,8 @@ function App() {
           <button onClick={setLevelError}>Set Level Error</button>
           <button onClick={setLevelMute}>Set Level Mute</button>
         </div>
-        
         <p>Check browser console (F12)!</p>
-      </header>
+      </main>
     </div>
   )
 }

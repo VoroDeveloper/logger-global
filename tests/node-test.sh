@@ -14,8 +14,8 @@ npm pack
 # Test Node
 echo "Testing Node..."
 cd tests/node-test
-npm uninstall logger-global 2>/dev/null
-npm install ../../logger-global-1.0.0.tgz
+npm uninstall logger-global 2>/dev/null || true
+npm install ../../logger-global-1.1.0.tgz
 
 echo "=== Development Environment Tests ==="
 NODE_ENV=development node test-dev.js

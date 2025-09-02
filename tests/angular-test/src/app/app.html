@@ -1,7 +1,11 @@
 <div class="app-container">
   <header>
-    <h1>Testing logger-global in Angular</h1>
+    <h1>Testing logger-global v1.1.0 in Angular</h1>
     <button (click)="testLogger()" class="btn-primary">Test All Logs</button>
+    <br>
+    <button (click)="testUtils()" class="btn-primary">Test Utils Logs</button> 
+    <br>
+    <button (click)="testExtendedFunctionality()">Test Extended Functionality</button> (Require Level debug or info)
     <p>Current Level: <strong>{{ currentLevel() }}</strong></p>
   </header>
   
@@ -42,6 +46,4 @@
     flex-direction: column;
     align-items: center;
   }
-  
-  /* ... más estilos CSS ... */
 </style>

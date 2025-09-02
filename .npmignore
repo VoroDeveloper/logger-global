@@ -1,4 +1,5 @@
 # Project files
+.vscode/
 docs/
 .git/
 .gitignore

@@ -2,13 +2,30 @@
 
 [![npm version](https://badge.fury.io/js/logger-global.svg)](https://badge.fury.io/js/logger-global)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Bundle Size](https://img.shields.io/bundlephobia/minzip/logger-global)](https://bundlephobia.com/package/logger-global)
+[![Last Commit](https://img.shields.io/github/last-commit/vorodeveloper/logger-global.svg)](https://github.com/vorodeveloper/logger-global/commits/main)
+[![GitHub Issues](https://img.shields.io/github/issues/vorodeveloper/logger-global.svg)](https://github.com/vorodeveloper/logger-global/issues)
+[![Downloads](https://img.shields.io/npm/dm/logger-global.svg)](https://www.npmjs.com/package/logger-global)
+[![GitHub Stars](https://img.shields.io/github/stars/vorodeveloper/logger-global.svg)](https://github.com/vorodeveloper/logger-global/stargazers)
 
 
 ---
 
 
-**Global Lightweight logger for Node, browser, and modern JavaScript/TypeScript frameworks (Vue, React, Angular, etc) featuring emojis, theme detection, timestamps, caller tracing, and automatic mute mode in production**
+**Global lightweight logger for Node, browser, and modern JavaScript/TypeScript frameworks (Vue, React, Angular, etc), featuring emojis, theme detection, timestamps, caller tracing, and automatic mute mode in production. Supports multiple arguments and complex data types.**
 
+
+---
+
+
+## What's New in v1.1.0
+
+- **Multiple arguments support:** Log several values in one call.
+- **Complex data types:** Full support for objects, arrays, functions, dates, errors, Map, Set, BigInt, Symbol, and circular references.
+- **Improved formatting:** Each argument appears on a separate line for clarity.
+
+
+---
 
 
 ## Table of Contents
@@ -19,6 +36,7 @@
 - [Log Levels and Priorities](#log-levels-and-priorities)
 - [Visual Output Examples](#visual-output-examples)
 - [Usage](#usage)
+- [Advanced Usage](#advanced-usage)
 - [Error Handling](#error-handling)
 - [Testing](#testing)
 - [Changelog](#changelog)
@@ -34,17 +52,20 @@
 
 ## Features
 
-- **Universal** - Works in **Node** and all modern **browsers**
+- **Universal** - Works in **Node.js** and all modern **browsers**
 - **Framework-ready:** Vue, React, Angular, etc.
+- **Multiple arguments support:** Log several values in one call.
+- **Complex data types:** Full support for objects, arrays, functions, dates, errors, Map, Set, BigInt, Symbol, and circular references.
 - **One-time import** - Import once, use everywhere globally
 - **Global availability** - No need for imports in every file
 - **Configurable Log Levels** - debug, info, warn, error, mute
 - **Beautiful Output** - Emojis, colorful and well-formatted logs
 - **Theme detection** - Colorful adaptable to theme light/dark
 - **Timestamps** and **source tracing included**
+- **Improved formatting:** Each argument appears on a separate line for clarity.
 - **Environment Aware** - Different behaviors for development/production
-- **Logging** is **disabled** in **production** by **default**
-- **Zero Dependencies** - Ultra-lightweight and fast (~1.8 KB gzipped)
+- **Production control:** Easily enable/disable logs in production.
+- **Zero Dependencies** - Ultra-lightweight and fast
 - **Well Tested** - Comprehensive test suite
 
 
@@ -129,6 +150,12 @@ You can change the log level dynamically in your code depending on the environme
 ![Browser Console Dark Output](https://raw.githubusercontent.com/VoroDeveloper/logger-global/main/screenshots/browser-output-dark.png)
 
 
+### New in v1.1.0
+![Example new in v1.1.0 Light Output ](https://raw.githubusercontent.com/VoroDeveloper/logger-global/main/screenshots/example-node-v110-light.png)
+
+![Example new in v1.1.0 Dark Output ](https://raw.githubusercontent.com/VoroDeveloper/logger-global/main/screenshots/example-node-v110-dark.png)
+
+
 ---
 
 
@@ -149,53 +176,14 @@ import logger from 'logger-global'  //Import once
 
   GET the current level established to permit showing the log info
 
-  Example: `const currentLevel = logger.getCurrentLevel()`
-
-  - If currentLevel = `debug` then show all the `debug`, `info`, `warn`, `error` logs
-
-  - If currentLevel = `info` then show `info`, `warn`, `error` logs but don't show `debug` logs
-
-  - If currentLevel = `warn` then show `warn`, `error` logs but don't show `debug`, `info` logs
-
-  - If currentLevel = `error` then show only `error` logs but don't show `debug`, `info`, `warn` logs
-
-  - If currentLevel = `mute` then don't show anything log
-
 #### `logger.setCurrentLevel(level: LogLevel)` where level is `debug`, `info`, `warn`, `error`, `mute`
 
   SET the current level permitted to show the log info
 
-  - `logger.setCurrentLevel('debug')`
+#### `logger.allowInProduction(allow: boolean)` **Only works in production**
 
-  Set the current level to `debug` then show all the `debug`, `info`, `warn`, `error` logs
-
-  - `logger.setCurrentLevel('info')`
-
-  Set the current level to `info` then show `info`, `warn`, `error` logs but don't show `debug` logs
-
-  - `logger.setCurrentLevel('warn')`
-
-  Set the current level to `warn` then show `warn`, `error` logs but don't show `debug`, `info` logs
-
-  - `logger.setCurrentLevel('error')`
-
-  Set the current level to `error` then show only `error` logs but don't show `debug`, `info`, `warn` logs
-
-  - `logger.setCurrentLevel('mute')`
-
-  Set the current level to `mute` then don't show any logs
-
-#### `logger.allowInProduction(allow: boolean)`
-
-**Only works in production**
-
-- `logger.allowInProduction(false)`
-
-Established by default, causes muting in production
-
-- `logger.allowInProduction(true)`
-
-Allow showing logs in production. Establishes the level to `debug` in production
+- `logger.allowInProduction(false)` (default, mutes logs in production)
+- `logger.allowInProduction(true)` (allows logs in production)
 
   #### Examples
 
@@ -248,12 +236,71 @@ Allow showing logs in production. Establishes the level to `debug` in production
 ### 3. Use anywhere in your app without additional imports:
 ```typescript
 // Any component/module - NO IMPORTS NEEDED!
-  logger.debug('Debug message')
-  logger.info('Info message') 
-  logger.warn('Warning message')
-  logger.error('Error message')
+logger.debug('Debug message')
+logger.info('Info message') 
+logger.warn('Warning message')
+logger.error('Error message')
 ```
 
+
+---
+
+
+## Advanced Usage
+
+### Multiple Arguments
+
+Log multiple values of any type in a single call:
+
+```typescript
+// Basic types
+logger.info('Status:', 200, 'Success', true);
+// Output: Status: 200 Success true
+
+// Complex objects
+const user = { id: 1, name: 'Alice', roles: ['admin', 'user'] };
+const metadata = { timestamp: new Date(), requestId: 'abc123' };
+logger.debug('User login:', user, metadata);
+
+// Mixed types
+logger.warn('Processing:', 'file.txt', 1024, 'bytes', new Error('Warning'));
+
+// Functions (shows signature, doesn't execute)
+logger.info('Callback:', () => 'result', function named() { return 42; });
+// Output: Callback: [Function (anonymous)] [Function (named)]
+```
+
+### Supported Data Types
+
+| Type               | Example               | Output                        |
+|--------------------|-----------------------|-------------------------------|
+| **String**         | `'hello'`             | `hello`                       |
+| **Number**         | `42`, `3.14`          | `42`, `3.14`                  |
+| **Boolean**        | `true`, `false`       | `true`, `false`               |
+| **Object**         | `{ key: 'value' }`    | `{ "key": "value" }`          |
+| **Array**          | `[1, 2, 3]`           | `[ 1, 2, 3 ]`                 |
+| **Function**       | `() => {}`            | `[Function (anonymous)]`      |
+| **AsyncFunction**  | `async () => {}`      | `[AsyncFunction (anonymous)]` |
+| **Date**           | `new Date()`          | `2025-08-19T10:30:00.000Z`    |
+| **Error**          | `new Error('msg')`    | `msg` + Stack trace           |
+| **Map**            | `new Map([['a', 1]])` | `Map(1) { "a": 1 }`           |
+| **Set**            | `new Set([1, 2])`     | `Set(2) [ 1, 2 ]`             |
+| **RegExp**         | `/test/i`             | `/test/i`                     |
+| **BigInt**         | `123n`                | `123n`                        |
+| **Symbol**         | `Symbol('id')`        | `Symbol(id)`                  |
+| **Null/Undefined** | `null`, `undefined`   | `null`, `undefined`           |
+
+### Circular References
+
+Safely handles circular object references:
+
+```typescript
+const obj = { name: 'test' };
+obj.self = obj; // Circular reference
+
+logger.info('Circular:', obj);
+// Output: Circular: { "name": "test", "self": "[Circular]" }
+```
 
 ---
 
@@ -278,7 +325,7 @@ logger.setCurrentLevel('invalidLevel')  // Invalid → level remains unchanged t
 logger.setCurrentLevel('INFO')          // Invalid: case-sensitive  
 logger.setCurrentLevel('infoo')          // Invalid: typo
 logger.setCurrentLevel('Info')           // Invalid: must be lowercase
-logger.setCurrentLevel('I am the best')  // Invalid: not a log level
+logger.setCurrentLevel('logger-global')  // Invalid: not a log level
 
 // Invalid data types
 logger.setCurrentLevel('')     // Invalid: empty string → no change
@@ -299,14 +346,14 @@ This validation ensures your application will never unexpectedly lose its loggin
 
 ### Test Environments
 
-| Environment | Status    | Location              | Run Command              |
-|-------------|-----------|-----------------------| -------------------------|
+| Environment | Status    | Location               | Run Command               |
+|-------------|-----------|------------------------| --------------------------|
 | **Node**    | ✅ Passed | `/tests/node-test/`    | `./tests/node-test.sh`    |
 | **Angular** | ✅ Passed | `/tests/angular-test/` | `./tests/angular-test.sh` |
 | **React**   | ✅ Passed | `/tests/react-test/`   | `./tests/react-test.sh`   |
 | **Vue**     | ✅ Passed | `/tests/vue-test/`     | `./tests/vue-test.sh`     |
 
-You can see the README.md in `/tests/README.md` for more detailed information about how to review or repeat the testing process
+You can see the README.md in `/tests/README.md` for more detailed information about how to review or repeat the testing process.
 
 ### Quick Test
 
@@ -342,7 +389,15 @@ cd logger-global/tests
 
 ## Changelog
 
-## [1.0.0] - 2025-08-15
+### [1.1.0] - 2025-09-02
+- **Enhanced logging capabilities:**
+- **Multiple arguments support** - Log several values in one call
+- **Complex data types** - Full support for objects, arrays, functions, dates, errors, Map, Set, BigInt, Symbol, circular references
+- **AsyncFunction detection** - Distinguishes between sync and async functions  
+- **Better formatting** - Improved display of Maps, Sets, circular objects, BigInt, Symbol
+
+
+### [1.0.0] - 2025-08-15
 - Initial release
 - Basic logging functionality (only messages)
 - Universal Node and browser frameworks support
@@ -402,7 +457,6 @@ Your support helps:
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/vorodeveloper)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/vorodeveloper)
 
-[![PayPal](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/vorodeveloper)
 
 *Every contribution, no matter the size, makes a meaningful difference. I'm truly grateful for your generosity and belief in what I do*
 
@@ -437,5 +491,5 @@ Your support allows me to continue developing free and open-source tools.
 
 ---
 
-*Last updated: August 2025*
+*Last updated: September 2025*
 

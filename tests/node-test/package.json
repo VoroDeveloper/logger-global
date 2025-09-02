@@ -1,8 +1,8 @@
 {
   "type": "module",
   "name": "node-test",
-  "version": "1.0.0",
+  "version": "0.0.0",
   "dependencies": {
-    "logger-global": "file:../../logger-global-1.0.0.tgz"
+    "logger-global": "file:../../logger-global-1.1.0.tgz"
   }
 }

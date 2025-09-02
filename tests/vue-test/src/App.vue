@@ -1,13 +1,16 @@
 <template>
   <div>
-    <h1>Testing logger-global in Vue 3</h1>
-    <button @click="testLogger">Test Logger</button>
+    <h1>Testing logger-global v1.1.0 in Vue 3</h1>
+    <button @click="testLogger">Test All Logs</button>
+    <br />
+    <button @click="testUtils">Test Utils Logs</button>
+    <br />
+    <button @click="testExtendedFunctionality">Test Extended Functionality</button> (Require Level debug or info)
+    <br />        
     <p>Current Log Level: <strong>{{ currentLevel }}</strong></p>
-    <br>
     <h3>Production Control:</h3>
     <button @click="allowInProduction(true)">Allow In Production TRUE</button>
     <button @click="allowInProduction(false)">Allow In Production FALSE</button>
-    <br>
     <h3>Log Level Control:</h3>
     <button @click="setLevelDebug">Set Level Debug</button>
     <button @click="setLevelInfo">Set Level Info</button>
@@ -20,18 +23,29 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-//import { showCurrentLevel } from './utils'
+import { extendedFunctionalityTest } from './extended-functionality-test.js';
+import { showCurrentLevel } from './utils.ts'
+// Logger is initialized globally, no need to import. You can use it directly.
 
 const currentLevel = ref(logger.getCurrentLevel())
 const production = ref(false)
 
 const testLogger = () => {
   console.log('=== Available logs for current log level ===')
-  logger.debug('Debug from Vue component - App.vue (line 23)')
-  logger.info('Info from Vue component - App.vue (line 24)')
-  logger.warn('Warning from Vue component - App.vue (line 25)')
-  logger.error('Error from Vue component - App.vue (line 26)')
-}
+  logger.debug('Debug message from Vue component')
+  logger.info('Info message from Vue component')
+  logger.warn('Warning message from Vue component')
+  logger.error('Error message from Vue component')
+  }
+
+  const testUtils = () => {
+    console.log('=== Testing logs from utils.ts ===');
+    showCurrentLevel();
+  }
+
+  const testExtendedFunctionality = () => {
+    extendedFunctionalityTest();
+  }
 
 const allowInProduction = (allow : boolean) => {
   console.log(`=== Allowing logging in production === ${allow}`)
@@ -80,3 +94,5 @@ const setLevelMute = () => {
 }
 
 </script>
+
+<style src="./App.css"></style>

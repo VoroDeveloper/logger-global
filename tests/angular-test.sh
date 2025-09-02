@@ -1,11 +1,9 @@
 #!/bin/bash
 
-echo "Testing logger-global - Vue"
+echo "Testing logger-global - Angular"
 
 # Dar permisos de ejecución
 #chmod +x ./angular-test.sh
-
-
 
 # Rebuild
 echo "Building package..."
@@ -16,32 +14,33 @@ npm pack
 # Test Angular
 echo "Testing Angular..."
 cd ./tests/angular-test
-cp src/main.ts src/main.ts.backup
-sed -i "s/import logger from 'logger-global'/\/\/ &/" src/main.ts
-sed -i "s/logger\./\/\/ &/g" src/main.ts
 npm uninstall logger-global 2>/dev/null || true
-npm install ../../logger-global-1.0.0.tgz
-mv src/main.ts.backup src/main.ts
+npm install ../../logger-global-1.1.0.tgz
+
+echo ""
+echo "=== Starting Angular Development Server ==="
+echo "  Opening browser at http://localhost:nnnn"
+echo "  Manual testing instructions:"
+echo "    1. Check browser console for log output"
+echo "    2. Test all buttons (Test All Logs, Change Level, etc.)"
+echo "    3. Verify theme detection (light/dark mode)"
+echo "    4. Check environment detection"
+echo ""
 
 # Development test mode
 echo "Starting in DEVELOPMENT mode..."
 echo "Expected: All logs should be visible with colors"
-ng serve --port 4201 --open &
+ng serve --port 4200 --open &
 DEV_PID=$!
 
 echo "Angular development server started (PID: $DEV_PID)"
 echo "********************************************************************"
-echo "********************************************************************"
-echo "********************************************************************"
 echo "*** Test in browser console, then press ENTER to test production ***"
-echo "********************************************************************"
-echo "********************************************************************"
 echo "********************************************************************"
 read -p "Press ENTER when development testing is complete for production testing: "
 
 # Stop development server
 kill $DEV_PID 2>/dev/null
-pkill -f "ng serve" 2>/dev/null || true
 sleep 2
 
 # Production test mode
@@ -58,7 +57,7 @@ read -p "Press ENTER when production testing is complete: "
 
 # Stop production server
 kill $PROD_PID 2>/dev/null
-pkill -f "ng serve" 2>/dev/null || true
+sleep 2
 
 echo ""
 echo "Angular testing completed!"
